@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quadratic solver & Grade check Tools</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            margin: 40px;
+            background-color: #f4f4f4; 
+        }
+        .container {
+            background:rgb(179, 179, 241);
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 500px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, button, textarea {
+            margin: 10px 0;
+            padding: 8px;
+            width: 100%;
+            font-size: 16px;
+        }
+        #result, #gradeResult {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        h2 {
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    
+    </div>
+    <div class="container">
+        <h2>Quadratic Equation Solver</h2>
+        <label>Enter coefficient a:</label>
+        <input type="number" id="a" />
+        <label>Enter coefficient b:</label>
+        <input type="number" id="b" />
+        <label>Enter coefficient c:</label>
+        <input type="number" id="c" />
+        <button onclick="findRoots()">Calculate Roots</button>
+        <div id="result"></div>
+
+        <h2>Grade Check System</h2>
+        <label>Enter grades separated by commas (e.g. 78, 45, 90):</label>
+        <textarea id="gradesInput" rows="4"></textarea>
+        <button onclick="checkGrades()">Check Grades</button>
+        <button onclick="resetAll()">Reset</button>
+        <div id="gradeResult"></div>
+    </div>
+
+    <script>
+        function findRoots() {
+            const a = parseFloat(document.getElementById("a").value);
+            const b = parseFloat(document.getElementById("b").value);
+            const c = parseFloat(document.getElementById("c").value);
+            const resultDiv = document.getElementById("result");
+
+            if (a === 0) {
+                resultDiv.textContent = "Coefficient 'a' cannot be zero.";
+                return;
+            }
+
+            const discriminant = b * b - 4 * a * c;
+
+            if (discriminant > 0) {
+                const root1 = (-b + Math.sqrt(discriminant)) / (2 * a);
+                const root2 = (-b - Math.sqrt(discriminant)) / (2 * a);
+                resultDiv.innerHTML = `Two real roots:<br>root1 = ${root1.toFixed(2)}<br>root2 = ${root2.toFixed(2)}`;
+            } else if (discriminant === 0) {
+                const root = -b / (2 * a);
+                resultDiv.innerHTML = `One real root:<br>root = ${root.toFixed(2)}`;
+            } else {
+                resultDiv.textContent = "No real roots exist (discriminant is negative).";
+            }
+        }
+
+        function checkGrades() {
+            const input = document.getElementById("gradesInput").value;
+            const grades = input.split(",").map(g => parseFloat(g.trim()));
+            const resultDiv = document.getElementById("gradeResult");
+
+            let gradeAPlus = 0, gradeA = 0, gradeBPlus = 0, gradeB = 0;
+            let gradeCPlus = 0, gradeC = 0, gradeDPlus = 0, gradeD = 0;
+            let invalid = 0;
+
+            grades.forEach(grade => {
+                if (isNaN(grade) || grade < 0 || grade > 100) {
+                    invalid++;
+                } else if (grade < 45) gradeD++;
+                else if (grade < 50) gradeDPlus++;
+                else if (grade < 56) gradeC++;
+                else if (grade < 60) gradeCPlus++;
+                else if (grade < 66) gradeB++;
+                else if (grade < 76) gradeBPlus++;
+                else if (grade < 86) gradeA++;
+                else gradeAPlus++;
+            });
+
+            resultDiv.innerHTML =
+                `Grade Summary:<br>` +
+                `A+: ${gradeAPlus}<br>A: ${gradeA}<br>B+: ${gradeBPlus}<br>B: ${gradeB}<br>` +
+                `C+: ${gradeCPlus}<br>C: ${gradeC}<br>D+: ${gradeDPlus}<br>D: ${gradeD}<br>` +
+                (invalid > 0 ? `Invalid entries: ${invalid}` : "");
+        }
+        function resetAll(){
+            [
+                "a", "b" ,"c", "gradesInput"
+            ].forEach(id => document.getElementById(id).value = "");
+            ["result","gradeResult"].forEach(id => document.getElementId(id).textContent = "");
+        }
+    </script>
+</body>
+</html>
